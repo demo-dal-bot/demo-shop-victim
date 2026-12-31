@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DemoShop Checkout — Errovia Practice Store</title>
+  <link rel="icon" type="image/svg+xml" href="/assets/logo.svg" />
+  <style>
+    :root {
+      --bg: #FCFCFD;
+      --surface: #FFFFFF;
+      --surface-2: #F4F5F7;
+      --ink: #18181B;
+      --ink-soft: #3F444E;
+      --muted: #667085;
+      --line: #E6E8EC;
+      --line-soft: #EEF0F4;
+      --shadow: 0 1px 2px rgba(24, 24, 27, 0.04), 0 8px 24px rgba(24, 24, 27, 0.045);
+
+      --cta-bg: #18181B;
+      --cta-fg: #FFFFFF;
+      --coral: #D46A5E;
+      --coral-soft: #FBEFEE;
+      --coral-ink: #9A3B31;
+      --amber: #C99A49;
+      --amber-soft: #FBF5EA;
+      --amber-ink: #7F5E1E;
+      --sage: #4E8E6E;
+      --sage-soft: #EDF6F1;
+      --sage-ink: #2B5E45;
+      --log-bg: #121418;
+      --log-fg: #E4E7EC;
+      --sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Helvetica Neue", "Segoe UI", Roboto, Arial, sans-serif;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg: #0D1016;
+      --surface: #141923;
+      --surface-2: #1C2331;
+      --ink: #F8FAFC;
+      --ink-soft: #DCE2EC;
+      --muted: #A3AFC2;
+      --line: #2C3547;
+      --line-soft: #202736;
+      --shadow: 0 2px 6px rgba(0, 0, 0, 0.45), 0 18px 42px rgba(0, 0, 0, 0.5);
+
+      --cta-bg: #F8FAFC;
+      --cta-fg: #0D1016;
+      --coral: #E87A6D;
+      --coral-soft: rgba(232, 122, 109, 0.2);
+      --coral-ink: #F7C1BA;
+      --amber: #E4B65E;
+      --amber-soft: rgba(228, 182, 94, 0.18);
+      --amber-ink: #F5DCA4;
+      --sage: #5FB88A;
+      --sage-soft: rgba(95, 184, 138, 0.2);
+      --sage-ink: #B3E8CB;
+      --log-bg: #090C12;
+      --log-fg: #E6ECF5;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100svh;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 0.25s ease, color 0.25s ease;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      height: 62px;
+      padding: 0 clamp(16px, 3.5vw, 40px);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--line-soft);
+    }
+
+    .nav-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      text-decoration: none;
+      color: var(--ink);
+      font-size: 15.5px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .nav-brand img { display: block; border-radius: 8px; }
+
+    .nav-actions {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .nav-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font: 500 13px var(--sans);
+      text-decoration: none;
+      white-space: nowrap;
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .nav-pill:hover {
+      background: var(--surface-2);
+      border-color: var(--muted);
+      color: var(--ink);
+    }
+
+    .theme-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 15px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .container {
+      width: min(760px, 100%);
+      margin: 0 auto;
+      padding: clamp(20px, 4vh, 36px) 16px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .header {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-size: 12px;
+      font-weight: 500;
+    }
+
+    .dot-coral {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--coral);
+    }
+
+    h1 {
+      font-size: clamp(1.75rem, 3.6vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: clamp(18px, 3vw, 26px);
+      box-shadow: var(--shadow);
+    }
+
+    .card h2 {
+      font-size: 15.5px;
+      font-weight: 600;
+      margin-bottom: 12px;
+    }
+
+    .item-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 11px 0;
+      border-bottom: 1px solid var(--line-soft);
+      font-size: 14px;
+      color: var(--ink-soft);
+    }
+
+    .item-row:last-of-type {
+      border-bottom: none;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 15px;
+    }
+
+    .field { margin-top: 16px; }
+
+    label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 500;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    input[type="text"] {
+      width: 100%;
+      min-height: 42px;
+      padding: 9px 13px;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      background: var(--bg);
+      color: var(--ink);
+      font: 400 14px var(--sans);
+    }
+
+    input[type="text"]:focus {
+      outline: 2px solid var(--sage);
+      outline-offset: 1px;
+    }
+
+    .hint {
+      margin-top: 6px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    code { font-family: var(--mono); font-size: 0.92em; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    @media (max-width: 600px) {
+      .actions { grid-template-columns: minmax(0, 1fr); }
+    }
+
+    button.action-btn {
+      min-height: 44px;
+      padding: 0 18px;
+      border-radius: 999px;
+      font: 600 13.5px var(--sans);
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.15s ease, background-color 0.15s ease;
+    }
+
+    button.action-btn:active:not(:disabled) { transform: scale(0.985); }
+    button.action-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-hero {
+      border: 1px solid transparent;
+      background: var(--cta-bg);
+      color: var(--cta-fg);
+    }
+
+    .btn-hero:hover:not(:disabled) { opacity: 0.9; transform: translateY(-1px); }
+
+    .btn-backup {
+      border: 1px solid var(--line);
+      background: var(--surface-2);
+      color: var(--ink);
+    }
+
+    .btn-backup:hover:not(:disabled) {
+      border-color: var(--muted);
+      transform: translateY(-1px);
+    }
+
+    .status {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      margin-bottom: 10px;
+    }
+
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--muted);
+      flex-shrink: 0;
+    }
+
+    .dot.ok { background: var(--sage); }
+    .dot.err { background: var(--coral); }
+    .dot.warn { background: var(--amber); }
+
+    pre {
+      background: var(--log-bg);
+      color: var(--log-fg);
+      border: 1px solid var(--line-soft);
+      border-radius: 14px;
+      padding: 13px;
+      overflow-x: auto;
+      font: 400 12px/1.55 var(--mono);
+      max-height: 260px;
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <a class="nav-brand" href="/#home">
+      <img src="/assets/logo.svg" alt="" width="26" height="26" />
+      <span>errovia</span>
+    </a>
+    <div class="nav-actions">
+      <a class="nav-pill" href="/#workspace">← Back to App</a>
+      <button id="demo-theme-btn" class="theme-btn" type="button" aria-label="Switch theme">☾</button>
+    </div>
+  </header>
+
+  <main class="container">
+    <header class="header">
+      <span class="badge"><span class="dot-coral" aria-hidden="true"></span>Practice storefront · demo-shop-victim</span>
+      <h1>DemoShop Checkout</h1>
+      <p class="subtitle">
+        Triggers harmless practice crash payloads to <code>POST /api/webhook-crash</code> so you can test Errovia live.
+      </p>
+    </header>
+
+    <section class="card">
+      <h2>Cart Summary</h2>
+      <div class="item-row">
+        <span>Pro Developer Hoodie (Size L)</span>
+        <span>&#8377;1,899</span>
+      </div>
+      <div class="item-row">
+        <span>Mechanical Keycap Set</span>
+        <span>&#8377;600</span>
+      </div>
+      <div class="item-row">
+        <span>Total Payable</span>
+        <span>&#8377;2,499</span>
+      </div>
+
+      <div class="field">
+        <label for="coupon-input">Promo Coupon Code (optional)</label>
+        <input
+          id="coupon-input"
+          type="text"
+          placeholder="Leave blank to trigger the empty-coupon crash (payment.js:42)"
+          autocomplete="off"
+        />
+        <p class="hint">
+          Leaving this blank sends <code>coupon: null</code>, reproducing the bug in <code>src/payment.js:42</code>.
+        </p>
+      </div>
+
+      <div class="actions">
+        <button id="btn-hero-crash" class="action-btn btn-hero" type="button">
+          Complete Checkout (payment.js:42)
+        </button>
+        <button id="btn-backup-crash" class="action-btn btn-backup" type="button">
+          Confirm Order Email (orders.js:27)
+        </button>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Webhook Crash Log</h2>
+      <div class="status">
+        <span id="status-dot" class="dot"></span>
+        <span id="status-text">Idle — click a button above to send a practice crash.</span>
+      </div>
+      <pre id="response-log">Waiting for checkout attempt...</pre>
+    </section>
+  </main>
+
+  <script>
+    // Keep DemoStore light/dark theme synced with Errovia main app.
+    const KEY = "errovia_theme_v3";
+    const btn = document.getElementById("demo-theme-btn");
+    function apply(t) {
+      const safe = t === "dark" ? "dark" : "light";
+      document.documentElement.dataset.theme = safe;
+      btn.textContent = safe === "light" ? "☾" : "☀";
+      try { localStorage.setItem(KEY, safe); } catch {}
+    }
+    try { apply(localStorage.getItem(KEY) || "light"); } catch { apply("light"); }
+    btn.addEventListener("click", () => {
+      apply(document.documentElement.dataset.theme === "light" ? "dark" : "light");
+    });
+  </script>
+  <script type="module" src="./store.js"></script>
+</body>
+</html>

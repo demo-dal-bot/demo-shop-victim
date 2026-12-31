@@ -1,0 +1,31 @@
+{
+  "description": "Default domain keyterms sent to Gnani Prisma v3.0 STT to improve accuracy on filenames, Git terms, and Errovia voice commands.",
+  "keyterms": [
+    "payment.js",
+    "orders.js",
+    "applyCoupon",
+    "getUserById",
+    "PR",
+    "pull request",
+    "draft PR",
+    "rollback",
+    "hotfix",
+    "commit",
+    "diff",
+    "unified diff",
+    "stack trace",
+    "webhook",
+    "TypeError",
+    "null",
+    "Promise",
+    "await",
+    "notify team",
+    "alert",
+    "dismiss",
+    "demo-shop-victim",
+    "Errovia",
+    "deploy",
+    "500 error",
+    "checkout"
+  ]
+}
