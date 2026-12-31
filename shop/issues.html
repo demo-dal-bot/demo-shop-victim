@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropMart — Known Issues (12)</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="shop-nav">
+    <a href="index.html" class="brand-mark">
+      <span class="brand-dot"></span>
+      <span>DropMart</span>
+    </a>
+    <div class="nav-right">
+      <a href="index.html" class="back-link">← Back to Shop</a>
+      <a href="https://github.com/demo-dal-bot/demo-shop-victim/issues" target="_blank" rel="noopener noreferrer" class="cart-btn" style="text-decoration:none">GitHub Issues ↗</a>
+    </div>
+  </header>
+
+  <main class="catalog">
+    <div class="catalog-head">
+      <div>
+        <span class="sticker">TESTING GROUND</span>
+        <h1>12 Open Code-Level Issues</h1>
+        <p style="color:#66635d;margin-top:6px;">Synced with the GitHub Issues inside <strong>demo-dal-bot/demo-shop-victim</strong>. The storefront stays runnable while waiting for contributor PRs.</p>
+      </div>
+    </div>
+
+    <div id="issues-grid" class="product-grid"></div>
+  </main>
+
+  <script>
+    const KNOWN = [
+      ["High", "Security", "XSS in search echo", "shop/shop.js interpolates search query directly into innerHTML."],
+      ["High", "Security", "XSS in coupon message", "shop/shop.js renders applied promo code with innerHTML."],
+      ["High", "Security", "XSS in newsletter signup", "shop/shop.js echoes user email via innerHTML."],
+      ["High", "Reliability", "Unguarded localStorage JSON.parse", "Corrupt or blocked storage crashes startup and saveCart()."],
+      ["High", "Logic", "Null coupon crash in payment.js:42", "src/payment.js calls coupon.trim() without null guard."],
+      ["High", "Logic", "Missing await in orders.js:27", "src/orders.js reads user.email on an unresolved Promise."],
+      ["Medium", "Logic", "Shipping bug & empty-bag charge", "computeShipping() compares number to '1999' and charges ₹149 on ₹0 cart."],
+      ["Medium", "Logic", "FLAT500 allows negative total", "computeDiscount() can make final payable amount negative."],
+      ["Medium", "UX / Logic", "Ghost 0-quantity item in bag", "changeQty() only removes items when qty < 0 instead of qty <= 0."],
+      ["Medium", "Validation", "Checkout allows empty bag", "checkout-btn confirms orders even when cart.length === 0."],
+      ["Medium", "Validation", "Weak newsletter email check", "Only checks email.length < 3 instead of email format."],
+      ["Low", "Quality & A11y", "Inline onclick, var, ==, missing aria-labels", "Icon buttons lack aria-label; Escape key doesn't close cart drawer; legacy var & ==."]
+    ];
+    document.getElementById("issues-grid").innerHTML = KNOWN.map(([sev, cat, title, desc], i) => `
+      <article class="product-card">
+        <div class="prod-meta"><span>#${i + 1} · ${cat}</span><span>${sev}</span></div>
+        <h3 class="prod-title">${title}</h3>
+        <p class="prod-desc">${desc}</p>
+      </article>
+    `).join("");
+  </script>
+</body>
+</html>
