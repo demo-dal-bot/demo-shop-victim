@@ -1,0 +1,10 @@
+{
+  "name": "demo-shop-victim",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Simulated production storefront repo for Errovia (On-Call Co-Pilot) demos.",
+  "engines": {
+    "node": ">=20"
+  }
+}
