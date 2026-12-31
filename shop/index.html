@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DropMart — Indie Desk &amp; Streetwear Drops</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Intentional minor a11y/consistency issues live here for Demo-Dull-Bot to analyze -->
+  <div class="announce-bar">
+    <span>FRESH DROP 04 LIVE — Free shipping over ₹1,999 · Use code <strong>DROP10</strong></span>
+  </div>
+
+  <header class="shop-nav">
+    <a href="#" class="brand-mark">
+      <span class="brand-dot"></span>
+      <span>DropMart</span>
+    </a>
+
+    <nav class="cat-pills">
+      <button class="pill is-active" data-cat="all" type="button">All Drops</button>
+      <button class="pill" data-cat="desk" type="button">Desk Gear</button>
+      <button class="pill" data-cat="apparel" type="button">Apparel</button>
+      <button class="pill" data-cat="accessories" type="button">Carry</button>
+    </nav>
+
+    <div class="nav-right">
+      <a href="/review.html" class="back-link">← Reviewer</a>
+      <button id="cart-open-btn" class="cart-btn" type="button">
+        Bag <span id="cart-count" class="cart-badge">0</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="sticker">LIMITED RUN · 2026</span>
+        <h1>Good gear.<br />Zero boring drops.</h1>
+        <p>Small-batch desk toys, heavyweight tees, and everyday carry crafted for builders who actually ship.</p>
+        <div class="hero-actions">
+          <a href="#catalog" class="cta-primary">Shop Drop 04</a>
+          <button id="quick-bundle-btn" class="cta-ghost" type="button">Add Starter Bundle</button>
+        </div>
+      </div>
+
+      <div class="hero-card-stack">
+        <div class="feature-card card-a">
+          <span class="card-emoji">⌨️</span>
+          <strong>Macro Pad Mini</strong>
+          <span>₹2,499</span>
+        </div>
+        <div class="feature-card card-b">
+          <span class="card-emoji">🧥</span>
+          <strong>Heavyweight Hoodie</strong>
+          <span>₹1,899</span>
+        </div>
+        <div class="feature-card card-c">
+          <span class="card-emoji">☕</span>
+          <strong>Ceramic Pour Mug</strong>
+          <span>₹799</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="catalog">
+      <div class="catalog-head">
+        <h2>Current Drops</h2>
+        <div class="catalog-tools">
+          <input id="search-input" class="search-box" type="text" placeholder="Search drops (e.g. hoodie, mug)..." />
+          <select id="sort-select" class="sort-box">
+            <option value="featured">Featured</option>
+            <option value="low">Price: Low → High</option>
+            <option value="high">Price: High → Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="product-grid"></div>
+      <p id="search-echo" class="search-echo"></p>
+    </section>
+
+    <section class="newsletter">
+      <div class="newsletter-card">
+        <div>
+          <span class="sticker green">EARLY ACCESS</span>
+          <h2>Get pinged before Drop 05 sells out</h2>
+          <p>No spam — just one note when new pieces hit the shelf.</p>
+        </div>
+        <form id="newsletter-form" class="newsletter-form" novalidate>
+          <input id="newsletter-email" type="text" placeholder="you@studio.com" />
+          <button type="submit" class="cta-primary">Notify Me</button>
+        </form>
+        <p id="newsletter-msg" class="newsletter-msg"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="shop-footer">
+    <span>DropMart © 2026 — Demo Shop Testing Ground for Demo-Dull-Bot</span>
+    <span><a href="/review.html">Inspect with Repo Reviewer ↗</a></span>
+  </footer>
+
+  <!-- Slide-out Cart Drawer -->
+  <div id="cart-backdrop" class="cart-backdrop" hidden></div>
+  <aside id="cart-drawer" class="cart-drawer" hidden>
+    <div class="drawer-head">
+      <h3>Your Bag</h3>
+      <button id="cart-close-btn" class="close-btn" type="button">×</button>
+    </div>
+
+    <div id="cart-items" class="cart-items"></div>
+
+    <div class="drawer-foot">
+      <div class="coupon-row">
+        <input id="coupon-input" type="text" placeholder="Promo code (try DROP10)" />
+        <button id="coupon-apply-btn" class="cta-ghost sm" type="button">Apply</button>
+      </div>
+      <p id="coupon-msg" class="coupon-msg"></p>
+
+      <div class="totals">
+        <div><span>Subtotal</span><span id="subtotal-val">₹0</span></div>
+        <div><span>Discount</span><span id="discount-val">-₹0</span></div>
+        <div class="total-line"><span>Total</span><span id="total-val">₹0</span></div>
+      </div>
+
+      <button id="checkout-btn" class="cta-primary full" type="button">Complete Checkout</button>
+      <p id="checkout-msg" class="checkout-msg"></p>
+    </div>
+  </aside>
+
+  <script src="shop.js"></script>
+</body>
+</html>
